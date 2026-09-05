@@ -6,6 +6,25 @@ if [ -f .env ]; then
   export $(grep -v '^#' .env | xargs)
 fi
 
+if [ -z "$CLOUDSDK_AUTH_ACCESS_TOKEN" ] && [ -f "$HOME/.config/gcloud/application_default_credentials.json" ]; then
+  echo "Refreshing gcloud access token from application default credentials..."
+  export CLOUDSDK_AUTH_ACCESS_TOKEN=$(python3 -c '
+import json, urllib.request, urllib.parse, os
+cred_path = os.path.expanduser("~/.config/gcloud/application_default_credentials.json")
+with open(cred_path) as f:
+    data = json.load(f)
+req_data = urllib.parse.urlencode({
+    "client_id": data["client_id"],
+    "client_secret": data["client_secret"],
+    "refresh_token": data["refresh_token"],
+    "grant_type": "refresh_token"
+}).encode("utf-8")
+req = urllib.request.Request("https://oauth2.googleapis.com/token", data=req_data)
+with urllib.request.urlopen(req) as resp:
+    print(json.load(resp)["access_token"])
+')
+fi
+
 if [ -z "$NEXT_PUBLIC_GOOGLE_MAPS_API_KEY" ]; then
   echo "ERROR: NEXT_PUBLIC_GOOGLE_MAPS_API_KEY is not defined in environment or .env."
   exit 1
