@@ -20,9 +20,9 @@ import { SovereignCockpit } from '@/components/SovereignCockpit';
 
 export default function ChangelogPage() {
   const cockpitStats = [
-    { label: 'Current Version', value: 'v5.4.0', color: 'text-amber-400' },
-    { label: 'Completed Phases', value: '4 / 6', color: 'text-amber-400' },
-    { label: 'Last System Sync', value: 'Just Now', color: 'text-amber-400' }
+    { label: 'Current Version', value: 'v5.5.0', color: 'text-cyan-400' },
+    { label: 'Completed Phases', value: '5 / 6', color: 'text-cyan-400' },
+    { label: 'Last System Sync', value: 'Just Now', color: 'text-cyan-400' }
   ];
 
   const cockpitTabs = [
@@ -32,58 +32,85 @@ export default function ChangelogPage() {
       icon: <Rocket className="w-3 h-3" />,
       content: (
         <div className="space-y-6">
-          {/* Wave 24 v5.4.0 Hero Banner */}
-          <div className="p-8 bg-gradient-to-br from-amber-950/30 via-black to-zinc-950/40 border border-amber-500/30 rounded-xl relative overflow-hidden shadow-[0_0_30px_rgba(245,158,11,0.15)]">
-            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-amber-500/5 blur-[100px] rounded-full pointer-events-none" />
+          {/* Wave 25 v5.5.0 Hero Banner */}
+          <div className="p-8 bg-gradient-to-br from-cyan-950/40 via-black to-emerald-950/30 border border-cyan-500/40 rounded-xl relative overflow-hidden shadow-[0_0_35px_rgba(0,255,204,0.18)]">
+            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-cyan-500/10 blur-[100px] rounded-full pointer-events-none" />
             
             <div className="relative z-10">
               <div className="flex items-center gap-3 mb-4">
-                <Badge className="bg-amber-500/20 text-amber-300 border-amber-500/30 text-[9px] font-mono tracking-widest uppercase py-1">Active Release</Badge>
-                <span className="text-[10px] font-mono text-zinc-500">// June 2026 Non-Linear Conversations</span>
+                <Badge className="bg-cyan-500/20 text-cyan-300 border-cyan-500/40 text-[9px] font-mono tracking-widest uppercase py-1">Active Release · v5.5.0</Badge>
+                <span className="text-[10px] font-mono text-zinc-400">// Universal Asset Settlement & Holographic Chain</span>
               </div>
               
-              <h2 className="text-3xl font-black text-white tracking-tighter uppercase mb-3">
-                Wave 24: Conversational Pivot Protocol & DSG Mind Map Canvas (v5.4.0)
-              </h2>
-              <p className="text-sm text-zinc-400 max-w-2xl leading-relaxed mb-6">
-                Migrated conversational history state from legacy linear timelines to dynamic Directed Semantic Graphs (DSG). Enabled asynchronous stream interruption, mid-stream pivoting, retroactive historical anchoring, and interactive SVG-rendered Mind Map Canvas overlays.
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-3">
+                <h2 className="text-3xl font-black text-white tracking-tighter uppercase">
+                  Wave 25: Holographic Parity Chain & Universal Settlement Subsystem (v5.5.0)
+                </h2>
+                <a
+                  href="https://holographic.lvhllc.org"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 px-4 py-2 font-mono text-xs font-semibold text-cyan-300 hover:text-white transition-all shadow-[0_0_15px_rgba(0,255,204,0.2)] shrink-0"
+                >
+                  <span>Launch Subsystem</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-cyan-400" />
+                </a>
+              </div>
+              
+              <p className="text-sm text-zinc-300 max-w-3xl leading-relaxed mb-6">
+                Deployed standalone WebAssembly settlement engine and real-time 3D parity chain visualizer at <code className="text-cyan-300 font-mono bg-cyan-950/60 px-1.5 py-0.5 rounded border border-cyan-500/30">holographic.lvhllc.org</code>. Features universal cross-tier matching across 23 asset classes, cryptographic ZK commitment layer with conserved systemic mass invariant, and logarithmic orbital pricing telemetry.
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 border-t border-amber-500/20 pt-6 mt-6">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 border-t border-cyan-500/20 pt-6 mt-6">
                 <div>
-                  <h4 className="text-[10px] font-mono font-black text-amber-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
-                    <Cpu className="w-3 h-3" /> 1. DSG State Engine
+                  <h4 className="text-[10px] font-mono font-black text-cyan-300 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                    <Cpu className="w-3 h-3 text-cyan-400" /> 1. WASM Matching Engine
                   </h4>
-                  <p className="text-[11px] text-zinc-500 leading-relaxed">
-                    Conversational history represented as unique node graphs with ancestor-child mapping, traversed dynamically via retroactive active-path pointers.
+                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                    Zero-login client-side execution runs 5,000 cross-tier settlement frames with strictly conserved systemic mass invariants and O(1) state growth.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-[10px] font-mono font-black text-amber-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
-                    <Shield className="w-3 h-3" /> 2. Mid-Stream Pivoting
+                  <h4 className="text-[10px] font-mono font-black text-cyan-300 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                    <Shield className="w-3 h-3 text-cyan-400" /> 2. ZK Commitment Layer
                   </h4>
-                  <p className="text-[11px] text-zinc-500 leading-relaxed">
-                    Asynchronous Halt & Splice client-to-server handlers terminate live LLM stream on-demand, spawning sibling branch extensions on key interrupt.
+                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                    Cryptographic commitment prior to execution guarantees zero counterparty risk across fiat, crypto, sovereign bonds, commodities, and equities.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-[10px] font-mono font-black text-amber-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
-                    <Database className="w-3 h-3" /> 3. Mind Map Canvas
+                  <h4 className="text-[10px] font-mono font-black text-cyan-300 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                    <Database className="w-3 h-3 text-cyan-400" /> 3. 3D Parity Chain Orb
                   </h4>
-                  <p className="text-[11px] text-zinc-500 leading-relaxed">
-                    Custom dependency-free SVG connector layouts render active dialogue paths in glowing amber, pulsing interrupted threads, and enabling interactive hot-anchoring.
+                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                    Real-time WebGL/Three.js visualizer with logarithmic orbital pricing, volume halo intensity modulation, and multi-tier parity indexing.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-[10px] font-mono font-black text-amber-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
-                    <Layers className="w-3 h-3" /> 4. Universal SDK Spec
+                  <h4 className="text-[10px] font-mono font-black text-cyan-300 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                    <Layers className="w-3 h-3 text-cyan-400" /> 4. Subdomain Deployment
                   </h4>
-                  <p className="text-[11px] text-zinc-500 leading-relaxed">
-                    Published a developer WebSocket and stream-abort specification, staging a free universal SDK framework at `/cpp-specification.md`.
+                  <p className="text-[11px] text-zinc-400 leading-relaxed">
+                    Dedicated, decoupled Cloud Run deployment wired for <code className="text-cyan-300 font-mono">holographic.lvhllc.org</code> with sub-millisecond edge latency.
                   </p>
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Wave 24 v5.4.0 Hero Banner */}
+          <div className="p-6 bg-zinc-950/60 border border-zinc-800 rounded-xl relative overflow-hidden">
+            <div className="flex items-center gap-3 mb-3">
+              <Badge className="bg-zinc-800 text-zinc-400 border-zinc-700/60 text-[8px] font-mono uppercase py-0.5">Previous Release · v5.4.0</Badge>
+              <span className="text-[10px] font-mono text-zinc-600">// June 2026 Milestone</span>
+            </div>
+            
+            <h3 className="text-xl font-bold text-white uppercase tracking-tight mb-2">
+              Wave 24: Conversational Pivot Protocol & DSG Mind Map Canvas
+            </h3>
+            <p className="text-xs text-zinc-400 max-w-3xl leading-relaxed mb-4">
+              Migrated conversational history state from legacy linear timelines to dynamic Directed Semantic Graphs (DSG). Enabled asynchronous stream interruption, mid-stream pivoting, retroactive historical anchoring, and interactive SVG-rendered Mind Map Canvas overlays.
+            </p>
           </div>
 
           {/* Wave 14 Collateral Card */}

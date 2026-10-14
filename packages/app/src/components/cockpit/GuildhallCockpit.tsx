@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Sparkles, SlidersHorizontal, Bot, Map } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Sparkles, SlidersHorizontal, Bot, Map, Activity, ArrowUpRight } from 'lucide-react';
 import { Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@promethea/ui';
 import { useHUD } from '@/lib/hud-store';
 import { useMesh } from '@/components/providers/mesh-provider';
@@ -92,6 +92,18 @@ function CockpitViewInner({ children }: { children?: ReactNode }) {
               <Bot className="h-3.5 w-3.5 text-zinc-300" />
               <span className="hidden md:inline">Promethea</span>
             </button>
+
+            <a
+              href="https://holographic.lvhllc.org"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium text-cyan-300 hover:text-white hover:bg-cyan-500/10 border border-cyan-500/20 transition-all shadow-[0_0_12px_rgba(0,255,204,0.12)]"
+              title="Launch Holographic Exchange Subsystem (holographic.lvhllc.org)"
+            >
+              <Activity className="h-3.5 w-3.5 text-cyan-400 animate-pulse" />
+              <span className="hidden md:inline">Holographic Chain</span>
+              <ArrowUpRight className="h-3 w-3 text-cyan-400/80" />
+            </a>
           </div>
 
           {/* Right Header Actions */}
