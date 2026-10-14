@@ -14,12 +14,14 @@ import { LandingMediaGrid } from './LandingMediaGrid';
 import { LandingVideoShowcase } from './LandingVideoShowcase';
 import { LandingInfographic } from './LandingInfographic';
 import { AudioTownSquare } from './AudioTownSquare';
+import { HolographicExchangeFeature } from './HolographicExchangeFeature';
 import { GuildhallThemeMenu } from '@/components/guildhall/GuildhallThemeMenu';
 import { UiVersionToggle } from '@/components/layout/UiVersionToggle';
 import { fetchNetworkSignals } from '@/lib/guildhall-data';
 import type { NetworkSignal, RequestStatus } from '@/lib/guildhall-types';
 
 const releases = [
+  ['v5.5.0', 'Holographic Exchange launch', 'Universal asset settlement engine live at holographic.lvhllc.org — 23 cross-tier asset pairs, ZK commitment layer, Rust/WASM matching engine, and 3D parity chain visualizer.'],
   ['v5.4.0', 'Conversational pivot protocol', 'Directed semantic graph state now supports branchable dialogue and visual context switching.'],
   ['v5.0.0', 'HUD restoration and GCP hardening', 'Transactional signature gates, restricted proxy keys, and local fallbacks were standardized.'],
   ['v1.6.0', 'Progressive hydration and WASM gating', 'Gateway payload validation keeps failed edge responses from reaching the runtime.'],
@@ -157,6 +159,14 @@ export function GuildhallLanding() {
           <AudioTownSquare />
         </section>
 
+        {/* Soft divider */}
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="h-px bg-guildhall-line opacity-50" />
+        </div>
+
+        {/* Holographic Exchange feature */}
+        <HolographicExchangeFeature />
+
         {/* Foundation / protocol bento */}
         <section id="architecture" className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12" aria-labelledby="foundation-title">
           <div className="mb-10 max-w-2xl">
@@ -255,6 +265,7 @@ export function GuildhallLanding() {
           <Link href="/privacy" className="hover:text-guildhall-text transition-colors">Privacy</Link>
           <Link href="/tos" className="hover:text-guildhall-text transition-colors">Terms</Link>
           <a href="https://linkedin.com/company/promethean-network-state" target="_blank" rel="noreferrer" className="hover:text-guildhall-text transition-colors">LinkedIn</a>
+          <a href="https://holographic.lvhllc.org" target="_blank" rel="noreferrer" className="hover:text-guildhall-text transition-colors">Holographic Exchange</a>
           <GuildhallThemeMenu />
         </div>
       </footer>

@@ -27,6 +27,7 @@ const groups = [
     items: [
       { label: 'Audio town square', detail: 'Open-air spatial voice commons.', href: '#audio-commons', icon: ShieldCheck },
       { label: 'Enter cockpit', detail: 'Identity, treasury, and governance.', href: '/dashboard', icon: ShieldCheck },
+      { label: 'Holographic exchange', detail: 'Universal WASM settlement engine.', href: 'https://holographic.lvhllc.org', icon: Network, external: true },
       { label: 'Org chart', detail: 'Credentialed offices and stewards.', href: '/org-chart', icon: Building2 },
       { label: 'Pitch deck', detail: 'Capital mechanics and architecture.', href: '/pitch-deck.html', icon: BookOpen, external: true },
     ],

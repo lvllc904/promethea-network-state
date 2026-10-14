@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { ArrowRight, ShieldCheck, Sparkles, SlidersHorizontal, Bot, Map } from 'lucide-react';
 import { Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@promethea/ui';
 import { useHUD } from '@/lib/hud-store';
+import { useMesh } from '@/components/providers/mesh-provider';
+import type { ThemeKey } from '@/lib/guildhall-types';
 import { GuildhallThemeMenu } from '@/components/guildhall/GuildhallThemeMenu';
 import { UiVersionToggle } from '@/components/layout/UiVersionToggle';
 import { OneClickLister } from '@promethea/components';
@@ -17,9 +19,26 @@ import { TownhallMarketplaceDrawer } from '@/components/marketplace/TownhallMark
 import { PrometheaCockpitDock } from '@/components/ai/PrometheaCockpitDock';
 
 function CockpitViewInner({ children }: { children?: ReactNode }) {
-  const { assets, setHUDState } = useHUD();
+  const { assets, setHUDState, activateFocusPanel } = useHUD();
+  const { doc, themeState, setTheme } = useMesh();
   const [showAssetModal, setShowAssetModal] = useState(false);
   const { isMarketplaceOpen, isCockpitOpen, setIsMarketplaceOpen, setIsCockpitOpen } = useSpatialBus();
+  const currentTheme = (themeState?.theme || 'dark') as ThemeKey;
+
+  const changeTheme = (value: string) => {
+    const theme = value as ThemeKey;
+    if (setTheme) {
+      setTheme(theme);
+    }
+    if (doc) {
+      try {
+        const ymap = doc.getMap('ui-theme');
+        ymap.set('theme', theme);
+        ymap.set('isAdaptive', false);
+      } catch {}
+    }
+    activateFocusPanel(theme === 'theme-phosphor' ? 'PHOSPHOR' : theme === 'theme-16bit' ? '16BIT' : null);
+  };
 
   return (
     <div className="relative h-[100dvh] max-h-[100dvh] w-full bg-[#07090e] text-white overflow-hidden flex flex-col select-none">
@@ -85,7 +104,31 @@ function CockpitViewInner({ children }: { children?: ReactNode }) {
               <span>+ Onboard Asset</span>
             </button>
 
-            <GuildhallThemeMenu className="px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 shadow-sm transition" />
+            {/* Merged Top Theme Switcher */}
+            <div className="hidden sm:flex items-center p-1 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-mono">
+              {[
+                { key: 'dark', label: 'Citadel' },
+                { key: 'theme-latex', label: 'LaTeX' },
+                { key: 'theme-16bit', label: '16-Bit' },
+                { key: 'theme-phosphor', label: 'Phosphor' },
+              ].map((t) => (
+                <button
+                  key={t.key}
+                  type="button"
+                  onClick={() => changeTheme(t.key)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-mono transition cursor-pointer ${
+                    currentTheme === t.key
+                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold shadow-sm'
+                      : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <div className="sm:hidden">
+              <GuildhallThemeMenu className="px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 shadow-sm transition" />
+            </div>
             <UiVersionToggle />
 
             <Button asChild variant="outline" size="sm" className="border-white/10 bg-white/[0.05] text-zinc-300 hover:text-white hover:bg-white/10 rounded-xl px-3 py-1.5 text-xs font-mono font-medium shadow-sm">
@@ -111,9 +154,20 @@ function CockpitViewInner({ children }: { children?: ReactNode }) {
 
         {/* Route Workspace Overlay (if sub-routes are opened) */}
         {children && (
-          <div className="absolute top-20 left-1/2 -translate-x-1/2 z-20 max-w-4xl w-[90%] pointer-events-none">
-            <div className="pointer-events-auto bg-slate-950/90 border border-white/10 rounded-2xl p-4 backdrop-blur-xl shadow-2xl">
-              {children}
+          <div className="absolute inset-0 z-30 bg-black/60 backdrop-blur-sm flex items-start justify-center pt-16 p-4 overflow-y-auto">
+            <div className="relative max-w-4xl w-full bg-slate-950 border border-white/10 rounded-2xl p-6 shadow-2xl space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">Sovereign Portal View</span>
+                <Link
+                  href="/cockpit"
+                  className="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-mono text-zinc-200 hover:text-white transition cursor-pointer flex items-center gap-1.5"
+                >
+                  <span>✕ Return to Cockpit</span>
+                </Link>
+              </div>
+              <div className="overflow-y-auto max-h-[calc(100vh-14rem)]">
+                {children}
+              </div>
             </div>
           </div>
         )}
