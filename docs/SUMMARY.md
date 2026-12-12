@@ -20,6 +20,7 @@
 ## 🏗️ System Architecture & 3-Body Model
 * [The 3-Body System Architecture](architecture/3-body-system.md)
 * [ADR 001: Promethean Concord](adr/001-promethean-concord.md)
+- [ADR 002: Holographic Chain Symbiotic Boundaries](adr/002-holographic-chain-boundaries.md)
 * [State-as-a-Service & SPV Syndicates](architecture/state-as-a-service.md)
 * [Sovereign Mesh & P2P Gossip](architecture/sovereign-mesh.md)
 * [Sovereign Gas Abstraction & Paymasters](architecture/sovereign-gas-abstraction.md)
