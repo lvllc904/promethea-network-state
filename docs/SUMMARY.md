@@ -36,6 +36,7 @@
 * [Omni-Lake Open Property Ingestion](economics/omni-lake-ingestion.md)
 
 ## 📜 Technical & Philosophical Whitepapers
+- [Promethean Ecosystem White Paper (v3.0)](whitepapers/promethean-ecosystem-v3.md)
 * [Sovereign Substrate & Holographic Chain](whitepapers/sovereign-substrate.md)
 * [Legal & RWA Tokenization Whitepaper](whitepapers/legal-whitepaper.md)
 * [Cognitive-Economic Substrate (v2.0)](whitepapers/cognitive-economic.md)
